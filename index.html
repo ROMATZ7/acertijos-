@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Acertijos de Secuencias</title>
+<style>
+  :root{
+    --bg:#0f1226;
+    --fg:#e7e9f3;
+    --muted:#a6adcf;
+    --card:#161a37cc;
+    --accent:#7c8cff;
+    --accent-2:#38d39f;
+    --warn:#ffb454;
+    --danger:#ff6b6b;
+    --ok:#3ad29f;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+    color:var(--fg);
+    background:
+      radial-gradient(1200px 600px at 80% -10%, #3441a81a, transparent 60%),
+      radial-gradient(900px 500px at 10% 110%, #35d39f1a, transparent 60%),
+      var(--bg);
+    display:grid;
+    place-items:center;
+    padding:24px;
+  }
+  .app{
+    width:min(900px, 100%);
+    background:var(--card);
+    border:1px solid #ffffff1f;
+    border-radius:18px;
+    box-shadow: 0 20px 60px #0008, 0 0 0 1px #0004 inset;
+    overflow:hidden;
+  }
+  header{
+    padding:18px 20px;
+    display:flex; align-items:center; gap:12px; justify-content:space-between;
+    background:linear-gradient(180deg, #ffffff12, #00000000);
+    border-bottom:1px solid #ffffff1f;
+  }
+  header h1{font-size:clamp(18px,2.6vw,22px); margin:0; font-weight:700; letter-spacing:.3px}
+  .progress{
+    height:8px; width:100%; background:#ffffff14; border-radius:6px; overflow:hidden;
+  }
+  .bar{height:100%; width:0%; background:linear-gradient(90deg, var(--accent), #9b7cff); transition:width .35s ease}
+  .wrap{padding:22px; display:grid; gap:18px}
+  .meta{display:flex; align-items:center; gap:10px; color:var(--muted); font-size:14px}
+  .pill{padding:6px 10px; border:1px solid #ffffff22; border-radius:999px; background:#ffffff0e}
+  .seq{
+    background:#0b0f2a; border:1px solid #ffffff1f; border-radius:14px;
+    padding:16px; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono","Courier New",monospace;
+    font-size:clamp(16px,2.8vw,20px); line-height:1.4;
+    box-shadow: inset 0 0 0 1px #0006, 0 10px 24px #0006;
+  }
+  .hint{
+    display:none; border-left:4px solid var(--warn);
+    background:#ffb4541a; color:#ffe2b3; padding:12px 14px; border-radius:8px;
+    font-size:15px;
+  }
+  .row{display:flex; gap:10px; flex-wrap:wrap}
+  input[type="text"]{
+    flex:1 1 260px;
+    background:#0b0f2a;
+    color:var(--fg);
+    border:1px solid #ffffff26;
+    border-radius:12px;
+    padding:12px 14px;
+    font-size:16px;
+    outline:none;
+    transition:border-color .2s, box-shadow .2s;
+  }
+  input[type="text"]:focus{border-color:#8aa0ff; box-shadow:0 0 0 3px #8aa0ff33}
+  button{
+    appearance:none; border:none; border-radius:12px; padding:12px 14px;
+    background:#212859; color:var(--fg); font-weight:600; cursor:pointer;
+    transition: transform .02s ease, background .2s ease, opacity .2s ease;
+  }
+  button:hover{background:#29306c}
+  button:active{transform: translateY(1px)}
+  .accent{background:linear-gradient(180deg, #7c8cff, #6b79ff); color:white}
+  .accent:hover{background:linear-gradient(180deg, #8b98ff, #7a86ff)}
+  .warn{background:#ffb4542a; color:#ffd9a1; border:1px solid #ffb45466}
+  .danger{background:#ff6b6b2a; color:#ffd0d0; border:1px solid #ff6b6b66}
+  .success{color:#c6ffe7}
+  .msg{min-height:24px; font-size:15px}
+  .msg.ok{color:var(--ok)}
+  .msg.no{color:#ffb0b0}
+  footer{padding:14px 20px; border-top:1px solid #ffffff1f; color:var(--muted); font-size:12px}
+  .end{
+    display:none; text-align:center; padding:36px 26px 28px;
+  }
+  .end h2{margin:0 0 10px}
+  .end .secret{
+    margin-top:18px; padding:14px 16px; border-radius:12px; font-size:18px;
+    border:1px dashed #ffffff44; background:#ffffff0e;
+  }
+  .hidden{display:none !important}
+  /* Small helper badge */
+  .kbd{font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+       background:#ffffff1a; padding:2px 6px; border-radius:6px; border:1px solid #ffffff2a}
+</style>
+</head>
+<body>
+  <div class="app" role="application" aria-label="Juego de acertijos de secuencias">
+    <header>
+      <h1>Acertijos de Secuencias</h1>
+      <div style="min-width:160px">
+        <div class="progress" aria-hidden="true"><div id="bar" class="bar"></div></div>
+        <div class="meta" aria-live="polite">
+          <span class="pill" id="counter">Acertijo 1 / 17</span>
+          <span class="pill">✔️ <span id="hits">0</span></span>
+          <span class="pill">🏳️ <span id="fails">0</span></span>
+        </div>
+      </div>
+    </header>
+
+    <div class="wrap" id="game">
+      <div class="seq" id="sequence" aria-live="assertive"></div>
+
+      <div id="hint" class="hint" role="note"></div>
+
+      <div class="row">
+        <input id="answerInput" type="text" inputmode="text"
+               autocomplete="off" spellcheck="false"
+               aria-label="Escribe el siguiente término y pulsa Comprobar"
+               placeholder="Escribe solo el siguiente término… (ej: 257, 1001, M)">
+        <button class="accent" id="checkBtn">Comprobar</button>
+        <button class="warn" id="hintBtn">💡 Mostrar pista</button>
+        <button class="danger" id="giveupBtn">🏳️ Me rindo</button>
+      </div>
+
+      <div id="message" class="msg" aria-live="polite"></div>
+      <small class="muted" style="color:#a6adcf">Tip: también puedes pulsar <span class="kbd">Enter</span> para comprobar.</small>
+    </div>
+
+    <div class="end" id="endScreen">
+      <h2>¡Juego terminado!</h2>
+      <p>Resultado: <b><span id="finalHits">0</span></b> acertados y <b><span id="finalFails">0</span></b> rendidos.</p>
+      <div class="secret">la palabra secreta es "regalo"</div>
+      <p style="margin-top:18px">
+        <button class="accent" id="restartBtn">Reiniciar</button>
+      </p>
+    </div>
+
+    <footer>
+      Hecho con cariño en HTML + CSS + JS. Pistas incluidas y “Me rindo” salta al siguiente. ¡Suerte! ✨
+    </footer>
+  </div>
+
+<script>
+  // --- Datos de los acertijos (tu lista) ---
+  const puzzles = [
+    { seq: "3, 5, 9, 17, 33, 65, 129, …", hint: "Suma potencias de 2 crecientes.", ans: "257" },
+    { seq: "1, 2, 2, 3, 2, 3, 3, 4, …, 5, …", hint: "1 + nº de unos en binario (popcount).", ans: "3" },
+    { seq: "2, 8, 4, 10, 6, 14, 10, 18, 12, 22, 16, 26, …", hint: "Dos reglas alternas en impares/pares.", ans: "18" },
+    { seq: "1, 2, 3, 4, 6, 9, 13, 19, …", hint: "aₙ = aₙ₋₁ + aₙ₋₃.", ans: "28" },
+    { seq: "2, 3, 6, 11, 20, 37, 68, 125, …", hint: "Mira las segundas diferencias (crecen “casi” geométricas).", ans: "230" }, // tribonacci
+    { seq: "1, 2, 4, 8, 16, 21, 64, 128, 256, 377, 1024, …", hint: "En índices Fibonacci cambia la regla.", ans: "2048" },
+    { seq: "1, 2, 2, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5, 5, …", hint: "k aparece exactamente k veces.", ans: "6" },
+    { seq: "1, 2, 3, 4, 5, 6, 7, 8, 9, 1, 2, 3, …", hint: "Suma digital en base 10.", ans: "4" },
+    { seq: "1, 11, 21, 1211, 111221, 312211, …", hint: "“Mira y di”.", ans: "13112221" },
+    { seq: "1, 3, 9, 5, 25, 7, 49, 11, 121, 13, 169, 17, …", hint: "Cuadrados y primos entrelazados.", ans: "289" },
+    { seq: "31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31, …", hint: "Días de los meses (no bisiesto).", ans: "31" },
+    { seq: "1, 3, 6, 10, 15, 21, 28, …", hint: "Números triangulares.", ans: "36" },
+    { seq: "1, 10, 11, 100, 101, 110, 111, 1000, …", hint: "Ordena por longitud binaria y valor.", ans: "1001" },
+    { seq: "D, L, M, M, J, V, S, D, L, M, …", hint: "Iniciales de los días (castellano).", ans: "M" },
+    { seq: "1, 1, 1, 3, 1, 6, 1, 7, 4, 8, 1, 16, 1, 10, 9, 15, …", hint: "aₙ = σ(n) − n (divisores propios).", ans: "1" },
+    { seq: "2, 3, 6, 7, 14, 11, 22, 13, 26, 17, 34, 19, 38, …", hint: "Se alterna “doblar” y “siguiente primo”.", ans: "23" },
+    { seq: "1, 2, 3, 10, 11, 12, 20, 21, 22, 100, …", hint: "Está en base 3 (conteo).", ans: "101" }
+  ];
+
+  // --- Estado ---
+  let idx = 0;
+  let hits = 0;
+  let fails = 0;
+  const total = puzzles.length;
+
+  // --- Elementos ---
+  const sequenceEl = document.getElementById('sequence');
+  const hintEl = document.getElementById('hint');
+  const ansInput = document.getElementById('answerInput');
+  const msgEl = document.getElementById('message');
+  const counterEl = document.getElementById('counter');
+  const hitsEl = document.getElementById('hits');
+  const failsEl = document.getElementById('fails');
+  const barEl = document.getElementById('bar');
+
+  const hintBtn = document.getElementById('hintBtn');
+  const checkBtn = document.getElementById('checkBtn');
+  const giveupBtn = document.getElementById('giveupBtn');
+
+  const gameEl = document.getElementById('game');
+  const endScreenEl = document.getElementById('endScreen');
+  const finalHitsEl = document.getElementById('finalHits');
+  const finalFailsEl = document.getElementById('finalFails');
+  const restartBtn = document.getElementById('restartBtn');
+
+  // --- Utilidades ---
+  const normalize = (s) => (s ?? "")
+        .toString()
+        .trim()
+        .replace(/\s+/g,'')       // sin espacios
+        .replace(/[,;]/g,'')      // sin comas/puntos y coma
+        .toUpperCase();           // case-insensitive para letras
+
+  function render(){
+    const p = puzzles[idx];
+    counterEl.textContent = `Acertijo ${idx+1} / ${total}`;
+    hitsEl.textContent = hits;
+    failsEl.textContent = fails;
+
+    sequenceEl.textContent = p.seq;
+    hintEl.style.display = 'none';
+    hintEl.textContent = `Pista: ${p.hint}`;
+    msgEl.className = 'msg'; msgEl.textContent = '';
+
+    ansInput.value = '';
+    ansInput.focus();
+
+    barEl.style.width = `${((idx) / total) * 100}%`;
+  }
+
+  function showHint(){
+    hintEl.style.display = 'block';
+  }
+
+  function correctFlash(){
+    msgEl.className = 'msg ok';
+    msgEl.textContent = '¡Correcto! ✅';
+  }
+  function wrongFlash(){
+    msgEl.className = 'msg no';
+    msgEl.textContent = 'No es ese… ¡prueba otra vez! 🤔';
+  }
+  function revealAndNext(reason=''){
+    const p = puzzles[idx];
+    msgEl.className = 'msg';
+    msgEl.innerHTML = `${reason ? reason+' · ' : ''}La respuesta era <b>${p.ans}</b>.`;
+    // pasar al siguiente tras breve pausa
+    setTimeout(next, 750);
+  }
+
+  function check(){
+    const p = puzzles[idx];
+    const user = normalize(ansInput.value);
+    const solution = normalize(p.ans);
+    if(!user){
+      wrongFlash();
+      return;
+    }
+    if (user === solution){
+      hits++; correctFlash();
+      setTimeout(next, 600);
+    }else{
+      wrongFlash();
+    }
+    hitsEl.textContent = hits;
+  }
+
+  function giveUp(){
+    fails++;
+    failsEl.textContent = fails;
+    revealAndNext('Te rendiste 🏳️');
+  }
+
+  function next(){
+    idx++;
+    if(idx >= total){
+      finish();
+    }else{
+      render();
+    }
+  }
+
+  function finish(){
+    barEl.style.width = '100%';
+    gameEl.classList.add('hidden');
+    endScreenEl.style.display = 'block';
+    finalHitsEl.textContent = hits;
+    finalFailsEl.textContent = fails;
+    // El mensaje secreto está visible en el DOM (exacto como lo pediste)
+  }
+
+  function restart(){
+    idx = 0; hits = 0; fails = 0;
+    endScreenEl.style.display = 'none';
+    gameEl.classList.remove('hidden');
+    render();
+  }
+
+  // --- Eventos ---
+  hintBtn.addEventListener('click', showHint);
+  checkBtn.addEventListener('click', check);
+  giveupBtn.addEventListener('click', giveUp);
+  restartBtn.addEventListener('click', restart);
+  ansInput.addEventListener('keydown', (e)=>{
+    if(e.key==='Enter'){ check(); }
+  });
+
+  // --- Inicio ---
+  render();
+</script>
+</body>
+</html>
+    <script  src="./script.js"></script>
+
+  </body>
+  
+</html>
